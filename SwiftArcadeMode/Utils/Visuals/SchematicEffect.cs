@@ -1,6 +1,6 @@
 ﻿namespace SwiftArcadeMode.Utils.Visuals
 {
-    using ProjectMER.Features.Objects;
+    using MER.Features.Objects;
     using SwiftArcadeMode.Utils.Extensions;
     using SwiftArcadeMode.Utils.Structures;
     using UnityEngine;

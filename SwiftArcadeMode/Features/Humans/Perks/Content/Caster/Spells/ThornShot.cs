@@ -96,7 +96,7 @@
             {
                 if (hit && Rigidbody)
                 {
-                    hit.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), InitialVelocity, 20f * (hit.IsSCP() ? 3f : 1f), 25, ExplosionType.Grenade));
+                    hit.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), new Footprint(hit), InitialVelocity, 20f * (hit.IsSCP() ? 3f : 1f), 25, ExplosionType.Grenade));
 
                     Owner.SendHitMarker();
                     StuckPlayer = hit;

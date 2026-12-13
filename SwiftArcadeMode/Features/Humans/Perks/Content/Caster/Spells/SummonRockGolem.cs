@@ -84,7 +84,7 @@
                     {
                         float damage = 50f;
 
-                        hit.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), InitialVelocity, damage * (hit.IsSCP() ? 2.5f : 1f), 30, ExplosionType.Grenade));
+                        hit.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), new Footprint(hit), InitialVelocity, damage * (hit.IsSCP() ? 2.5f : 1f), 30, ExplosionType.Grenade));
                         Owner.SendHitMarker(2f);
                     }
 

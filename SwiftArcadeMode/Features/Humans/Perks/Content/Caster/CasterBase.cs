@@ -2,6 +2,7 @@
 {
     using System;
     using System.Linq;
+    using InventorySystem.Items;
     using LabApi.Events.Handlers;
     using LabApi.Features.Wrappers;
     using MEC;

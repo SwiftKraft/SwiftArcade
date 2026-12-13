@@ -43,7 +43,7 @@
                 {
                     float damage = 85f;
                     if (player.GetFaction() != Owner.Faction)
-                        player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), InitialVelocity, damage * (player.IsSCP() ? 3f : 1f), 50, ExplosionType.Disruptor));
+                        player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), new Footprint(player), InitialVelocity, damage * (player.IsSCP() ? 3f : 1f), 50, ExplosionType.Disruptor));
                     else
                         player.playerStats.GetModule<HealthStat>().ServerHeal(damage / 2f);
                     Owner?.SendHitMarker(1.5f);
@@ -51,7 +51,7 @@
 
                 if (Rigidbody)
                 {
-                    LightSourceToy toy = LightSourceToy.Create(Rigidbody.position, null, false);
+                    LightSourceToy toy = LightSourceToy.Create(Rigidbody.position, null, false)!;
                     toy.Intensity = 100f;
                     toy.Color = Color.green;
                     toy.ShadowType = LightShadows.Hard;

@@ -52,13 +52,13 @@
                             damage = 150f;
                     }
 
-                    player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), InitialVelocity, damage * (player.IsSCP() ? 4f : 1f), 100, ExplosionType.Disruptor));
+                    player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), new Footprint(player), InitialVelocity, damage * (player.IsSCP() ? 4f : 1f), 100, ExplosionType.Disruptor));
                     Owner?.SendHitMarker(2f);
                 }
 
                 if (Rigidbody)
                 {
-                    LightSourceToy toy = LightSourceToy.Create(Rigidbody.position, null, false);
+                    LightSourceToy toy = LightSourceToy.Create(Rigidbody.position, null, false)!;
                     toy.Color = Color.white;
                     toy.Intensity = 15f;
                     LightExplosion.Create(toy, 30f);

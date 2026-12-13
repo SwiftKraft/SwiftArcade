@@ -25,8 +25,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Reference Include="Assembly-CSharp-firstpass" HintPath="$(SCPSLREFERENCES)\Assembly-CSharp-firstpass.dll" Private="false" />
-		<Reference Include="Assembly-CSharp" HintPath="$(SCPSLREFERENCES)\Assembly-CSharp-Publicized.dll" Private="false" />
+		<Reference Include="DigitalDust" HintPath="$(SCPSLREFERENCES)\DigitalDust.dll" Private="false" />
+		<Reference Include="Northwood.SCPSL" HintPath="$(SCPSLREFERENCES)\Northwood.SCPSL-Publicized.dll" Private="false" />
+		<Reference Include="Utf8Json" HintPath="$(SCPSLREFERENCES)\Utf8Json.dll" Private="false" />
 		<Reference Include="AudioPlayerApi" HintPath="$(SCPSLREFERENCES)\AudioPlayerApi.dll" Private="false" />
 		<Reference Include="CommandSystem.Core" HintPath="$(SCPSLREFERENCES)\CommandSystem.Core.dll" Private="false" />
 		<Reference Include="NorthwoodLib" HintPath="$(SCPSLREFERENCES)\NorthwoodLib.dll" Private="false" />
@@ -35,7 +36,7 @@
 		<Reference Include="mscorlib" HintPath="$(SCPSLREFERENCES)\mscorlib.dll" Private="false" />
 		<Reference Include="System" HintPath="$(SCPSLREFERENCES)\System.dll" Private="false" />
 		<Reference Include="Pooling" HintPath="$(SCPSLREFERENCES)\Pooling.dll" Private="false" />
-		<Reference Include="ProjectMER" HintPath="$(SCPSLREFERENCES)\ProjectMER.dll" Private="false" />
+		<Reference Include="MER" HintPath="$(SCPSLREFERENCES)\MER.dll" Private="false" />
 		<Reference Include="HarmonyLib" HintPath="$(SCPSLREFERENCES)\0Harmony.dll" Private="false" />
 		<Reference Include="UnityEngine" HintPath="$(SCPSLREFERENCES)\UnityEngine.dll" Private="false" />
 		<Reference Include="UnityEngine.AIModule" HintPath="$(SCPSLREFERENCES)\UnityEngine.AIModule.dll" Private="false" />

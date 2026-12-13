@@ -45,7 +45,7 @@
                     float damage = 90f;
                     player.playerEffectsController.EnableEffect<Sinkhole>(5f);
 
-                    player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), InitialVelocity, damage * (player.IsSCP() ? 5f : 1f), 100, ExplosionType.Disruptor));
+                    player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), new Footprint(player), InitialVelocity, damage * (player.IsSCP() ? 5f : 1f), 100, ExplosionType.Disruptor));
                     Owner.SendHitMarker(2f);
                 }
 
@@ -53,7 +53,7 @@
                 {
                     Spell.PlaySound(Rigidbody.position, "hit");
 
-                    LightSourceToy toy = LightSourceToy.Create(Rigidbody.position, null, false);
+                    LightSourceToy toy = LightSourceToy.Create(Rigidbody.position, null, false)!;
                     toy.Color = Color.white;
                     toy.Intensity = 1f;
                     LightExplosion.Create(toy, 15f);

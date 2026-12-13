@@ -2,6 +2,7 @@ namespace SwiftArcadeMode.Features.Humans.Perks.Content.Caster.Spells
 {
     using CustomPlayerEffects;
     using Footprinting;
+    using InventorySystem.Items;
     using LabApi.Features.Wrappers;
     using PlayerRoles;
     using PlayerRoles.FirstPersonControl;
@@ -86,7 +87,7 @@ namespace SwiftArcadeMode.Features.Humans.Perks.Content.Caster.Spells
                 {
                     if (hit)
                     {
-                        hit.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), InitialVelocity, currentDamage * (hit.IsSCP() ? currentScpMultiplier : 1f), 100, ExplosionType.Disruptor));
+                        hit.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), new Footprint(hit), InitialVelocity, currentDamage * (hit.IsSCP() ? currentScpMultiplier : 1f), 100, ExplosionType.Disruptor));
                         hit.playerEffectsController.EnableEffect<Flashed>(3f, true);
 
                         if (hit.roleManager.CurrentRole is IFpcRole role)
@@ -114,7 +115,7 @@ namespace SwiftArcadeMode.Features.Humans.Perks.Content.Caster.Spells
 
                 foreach (Player player in Player.List)
                 {
-                    if (player == Owner || !player.IsAlive || (Owner != null && player.Faction == Owner.Faction)) 
+                    if (player == Owner || !player.IsAlive || (Owner != null && player.Faction == Owner.Faction))
                         continue;
 
                     Vector3 toTarget = player.Position - Rigidbody.position;

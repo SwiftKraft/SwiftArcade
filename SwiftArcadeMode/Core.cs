@@ -10,7 +10,7 @@
     using LabApi.Features;
     using LabApi.Loader.Features.Plugins;
     using MEC;
-    using ProjectMER.Events.Arguments;
+    using MER.Events.Arguments;
     using SwiftArcadeMode.Features;
     using SwiftArcadeMode.Features.Game.Modes;
     using SwiftArcadeMode.Features.Humans.Perks;
@@ -103,7 +103,7 @@
             PlayerEvents.UpdatedEffect += OnUpdatedEffect;
             PlayerEvents.ChangedRole += OnChangedRole;
             PlayerEvents.Left += OnLeft;
-            ProjectMER.Events.Handlers.Schematic.SchematicSpawned += OnSchematicSpawned;
+            MER.Events.Handlers.Schematic.SchematicSpawned += OnSchematicSpawned;
 
             SaveManager.LoadScores();
         }
@@ -132,7 +132,7 @@
             PlayerEvents.ChangedRole -= OnChangedRole;
             PlayerEvents.Left -= OnLeft;
 
-            ProjectMER.Events.Handlers.Schematic.SchematicSpawned -= OnSchematicSpawned;
+            MER.Events.Handlers.Schematic.SchematicSpawned -= OnSchematicSpawned;
 
             SaveManager.SaveScores();
         }

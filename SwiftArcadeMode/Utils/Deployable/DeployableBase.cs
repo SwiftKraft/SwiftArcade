@@ -6,12 +6,11 @@
     using System.Linq;
     using AdminToys;
     using LabApi.Features.Wrappers;
+    using MER.Features;
+    using MER.Features.Objects;
     using PlayerStatsSystem;
-    using ProjectMER.Features;
-    using ProjectMER.Features.Objects;
     using SwiftArcadeMode.Utils.Extensions;
     using UnityEngine;
-
     using Logger = LabApi.Features.Console.Logger;
 
     public abstract class DeployableBase
@@ -102,10 +101,10 @@
 
         private static FileSystemWatcher? TryInitializeWatcher()
         {
-            if (!Directory.Exists(ProjectMER.ProjectMER.SchematicsDir))
+            if (!Directory.Exists(MER.MER.SchematicsDir))
                 return null;
 
-            string dir = Path.Combine(ProjectMER.ProjectMER.SchematicsDir, Core.CoreConfig.SchematicsDirectory);
+            string dir = Path.Combine(MER.MER.SchematicsDir, Core.CoreConfig.SchematicsDirectory);
             if (!Directory.Exists(dir))
                 Directory.CreateDirectory(dir);
 

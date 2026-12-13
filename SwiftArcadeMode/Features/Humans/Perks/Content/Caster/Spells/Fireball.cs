@@ -1,5 +1,6 @@
 ﻿namespace SwiftArcadeMode.Features.Humans.Perks.Content.Caster.Spells
 {
+    using InventorySystem.Items;
     using InventorySystem.Items.ThrowableProjectiles;
     using LabApi.Features.Wrappers;
     using PlayerRoles.FirstPersonControl;

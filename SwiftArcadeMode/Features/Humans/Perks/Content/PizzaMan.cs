@@ -3,6 +3,7 @@
     using System.Collections.Generic;
     using CustomPlayerEffects;
     using Hints;
+    using InventorySystem.Items;
     using LabApi.Events.Handlers;
     using LabApi.Features.Wrappers;
 

@@ -1,5 +1,6 @@
 ﻿namespace SwiftArcadeMode.Features.Humans.Perks.Content
 {
+    using System.Linq;
     using UnityEngine;
 
     [Perk("Streamer", Rarity.Secret)]
@@ -15,8 +16,9 @@
         {
             base.Tick();
 
-            if (Player.CurrentSpectators.Count > 0 && Player.Room?.Name != MapGeneration.RoomName.Pocket)
-                Player.Heal(RatePerPlayer * Time.fixedDeltaTime * Player.CurrentSpectators.Count);
+            int count = Player.CurrentSpectators.Count();
+            if (count > 0 && Player.Room?.Name != MapGeneration.RoomName.Pocket)
+                Player.Heal(RatePerPlayer * Time.fixedDeltaTime * count);
         }
     }
 }

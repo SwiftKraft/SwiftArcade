@@ -1,6 +1,7 @@
 ﻿namespace SwiftArcadeMode.Features.Humans.Perks.Content.Shopkeeper
 {
     using Hints;
+    using InventorySystem.Items;
     using LabApi.Events.Handlers;
     using LabApi.Features.Wrappers;
     using SwiftArcadeMode.Utils.Extensions;

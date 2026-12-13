@@ -2,9 +2,9 @@
 {
     using Footprinting;
     using LabApi.Features.Wrappers;
+    using MER.Features.Objects;
     using PlayerRoles;
     using PlayerStatsSystem;
-    using ProjectMER.Features.Objects;
     using SwiftArcadeMode.Utils.Extensions;
     using SwiftArcadeMode.Utils.Projectiles;
     using SwiftArcadeMode.Utils.Structures;
@@ -61,7 +61,7 @@
             PlaySound("cast");
 
             ShootRay();
-            RayVisual = PrimitiveObjectToy.Create(null, false);
+            RayVisual = PrimitiveObjectToy.Create(null, false)!;
             RayVisual.Flags = AdminToys.PrimitiveFlags.None;
             UpdateRay();
             RayVisual.Spawn();
@@ -141,7 +141,7 @@
             RaycastHit hit1 = validHit.Value;
             hitPos = hit1.point;
 
-            LightSourceToy toy = LightSourceToy.Create(hitPos, null, false);
+            LightSourceToy toy = LightSourceToy.Create(hitPos, null, false)!;
             toy.Color = Color.white;
             toy.Intensity = 0.4f;
             LightExplosion.Create(toy, 15f);
@@ -151,6 +151,7 @@
                 hub.playerStats.DealDamage(
                     new ExplosionDamageHandler(
                         new Footprint(Caster.Player.ReferenceHub),
+                        new Footprint(hub),
                         direction,
                         4f * (hub.IsSCP() ? 1.5f : 1f),
                         100,

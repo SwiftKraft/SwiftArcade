@@ -3,6 +3,7 @@
     using System;
     using System.Collections.Generic;
     using Hints;
+    using InventorySystem.Items;
     using LabApi.Events.Arguments.PlayerEvents;
     using LabApi.Events.Arguments.ServerEvents;
     using LabApi.Events.Handlers;
@@ -63,7 +64,7 @@
             p.Weight *= 5f;
             p.Spawn();
 
-            LightSourceToy toy = LightSourceToy.Create(p.Transform, false);
+            LightSourceToy toy = LightSourceToy.Create(p.Transform, false)!;
             toy.Intensity = 0.5f;
             if (ColorUtility.TryParseHtmlString(attribute.Rarity.GetColor(), out Color col))
                 toy.Color = col;

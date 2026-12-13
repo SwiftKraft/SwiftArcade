@@ -31,11 +31,11 @@
             if (ev.Attacker is not { Role: RoleTypeId.Scp0492 } || !Parent.OwnedZombies.Contains(ev.Attacker) || Random.Range(0f, 1f) <= Chance)
                 return;
 
-            Timing.CallDelayed(0.2f, () => 
-            { 
-                ev.Player.SetRole(RoleTypeId.Scp0492); 
-                Parent.AddZombie(ev.Player); 
-                ev.Player.SendHint("You've been infected!"); 
+            Timing.CallDelayed(0.2f, () =>
+            {
+                ev.Player.SetRole(RoleTypeId.Scp0492);
+                Parent.AddZombie(ev.Player);
+                ev.Player.SendHint("You've been infected!");
             });
         }
     }

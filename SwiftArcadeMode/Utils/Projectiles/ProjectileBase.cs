@@ -1,12 +1,14 @@
 ﻿namespace SwiftArcadeMode.Utils.Projectiles
 {
+    using AdminToys;
     using LabApi.Features.Wrappers;
+    using MER.Features.Objects;
     using PlayerRoles.FirstPersonControl;
-    using ProjectMER.Features.Objects;
     using SwiftArcadeMode.Utils.Extensions;
     using SwiftArcadeMode.Utils.Structures;
     using UnityEngine;
     using Logger = LabApi.Features.Console.Logger;
+    using PrimitiveObjectToy = LabApi.Features.Wrappers.PrimitiveObjectToy;
 
     public abstract class ProjectileBase
     {
@@ -55,11 +57,11 @@
         /// <remarks>MUST BE CALLED AFTER CONSTRUCTION.</remarks>
         public virtual void Init()
         {
-            Parent = PrimitiveObjectToy.Create(InitialPosition, InitialRotation, networkSpawn: false);
-            Parent.Flags = AdminToys.PrimitiveFlags.None;
+            Parent = PrimitiveObjectToy.Create(InitialPosition, InitialRotation, networkSpawn: false)!;
+            Parent.Flags = PrimitiveFlags.None;
             Parent.MovementSmoothing = 1;
             Parent.SyncInterval = 0f;
-            Parent.Type = PrimitiveType.Cube;
+            Parent.Type = PrimitiveToyType.Cube;
             Parent.IsStatic = false;
 
             Rigidbody = Parent.GameObject.AddComponent<Rigidbody>();

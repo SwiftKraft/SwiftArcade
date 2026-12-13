@@ -2,6 +2,7 @@
 {
     using CustomPlayerEffects;
     using Footprinting;
+    using InventorySystem.Items;
     using LabApi.Features.Wrappers;
     using PlayerRoles;
     using PlayerStatsSystem;
@@ -51,7 +52,7 @@
                             damage = 95f;
                     }
 
-                    player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), InitialVelocity, damage * (player.IsSCP() ? 3f : 1f), 100, ExplosionType.Disruptor));
+                    player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), new Footprint(player), InitialVelocity, damage * (player.IsSCP() ? 3f : 1f), 100, ExplosionType.Disruptor));
                     Owner.SendHitMarker(2f);
                     TimedGrenadeProjectile.PlayEffect(player.transform.position - Vector3.up, ItemType.SCP2176);
                 }

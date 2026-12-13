@@ -140,7 +140,7 @@
             {
                 if (player)
                 {
-                    player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), InitialVelocity, 15f * (player.IsSCP() ? 2.25f : 1f), 100, ExplosionType.Disruptor));
+                    player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), new Footprint(player), InitialVelocity, 15f * (player.IsSCP() ? 2.25f : 1f), 100, ExplosionType.Disruptor));
 
                     if (player.roleManager.CurrentRole is IFpcRole role)
                     {
@@ -152,7 +152,7 @@
 
                 if (Rigidbody)
                 {
-                    LightSourceToy toy = LightSourceToy.Create(Rigidbody.position, null, false);
+                    LightSourceToy toy = LightSourceToy.Create(Rigidbody.position, null, false)!;
                     toy.Color = Color.magenta;
                     toy.Intensity = 10f;
                     LightExplosion.Create(toy, 40f);

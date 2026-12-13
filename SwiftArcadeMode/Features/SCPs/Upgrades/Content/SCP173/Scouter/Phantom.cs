@@ -1,5 +1,6 @@
 ﻿namespace SwiftArcadeMode.Features.SCPs.Upgrades.Content.SCP173.Scouter
 {
+    using InventorySystem.Items;
     using LabApi.Events.Handlers;
     using LabApi.Features.Wrappers;
     using MEC;

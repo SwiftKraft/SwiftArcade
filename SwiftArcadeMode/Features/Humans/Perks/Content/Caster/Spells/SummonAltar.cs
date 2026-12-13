@@ -134,7 +134,7 @@
                     {
                         if (hit)
                         {
-                            hit.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), InitialVelocity, 3f * (hit.IsSCP() ? 2f : 1f), 50, ExplosionType.Disruptor));
+                            hit.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), new Footprint(hit), InitialVelocity, 3f * (hit.IsSCP() ? 2f : 1f), 50, ExplosionType.Disruptor));
                             Owner.SendHitMarker(0.5f);
                         }
                     }

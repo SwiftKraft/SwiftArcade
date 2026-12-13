@@ -3,9 +3,9 @@ namespace SwiftArcadeMode.Features.Patches
     using System.Collections.Generic;
     using System.Reflection.Emit;
     using HarmonyLib;
+    using MER.Features;
+    using MER.Features.Serializable.Schematics;
     using NorthwoodLib.Pools;
-    using ProjectMER.Features;
-    using ProjectMER.Features.Serializable.Schematics;
     using static HarmonyLib.AccessTools;
 
     /// <summary>

@@ -93,7 +93,7 @@
 
                 if (Parent.Player.IsAlive)
                 {
-                    light = LightSourceToy.Create(Parent.Player.Position, null, false);
+                    light = LightSourceToy.Create(Parent.Player.Position, null, false)!;
                     light.Color = Color.red;
                     light.Intensity = 1f;
                     light.SyncInterval = 0f;

@@ -1,5 +1,6 @@
 ﻿namespace SwiftArcadeMode.Features.Humans.Perks.Content.Gambler
 {
+    using InventorySystem.Items;
     using LabApi.Features.Wrappers;
     using SwiftArcadeMode.Utils.Extensions;
 

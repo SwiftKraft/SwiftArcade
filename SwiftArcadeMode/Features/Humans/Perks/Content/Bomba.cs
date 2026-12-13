@@ -1,5 +1,6 @@
 ﻿namespace SwiftArcadeMode.Features.Humans.Perks.Content
 {
+    using InventorySystem.Items;
     using InventorySystem.Items.ThrowableProjectiles;
     using LabApi.Events.Arguments.PlayerEvents;
     using LabApi.Features.Wrappers;

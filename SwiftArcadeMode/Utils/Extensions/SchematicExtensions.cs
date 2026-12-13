@@ -1,9 +1,9 @@
 namespace SwiftArcadeMode.Utils.Extensions
 {
     using System.IO;
-    using ProjectMER.Features;
-    using ProjectMER.Features.Objects;
-    using ProjectMER.Features.Serializable.Schematics;
+    using MER.Features;
+    using MER.Features.Objects;
+    using MER.Features.Serializable.Schematics;
     using SwiftArcadeMode.Features.Patches;
     using UnityEngine;
     using Utf8Json;
@@ -16,7 +16,7 @@ namespace SwiftArcadeMode.Utils.Extensions
         public static SchematicObject? SpawnSchematic(string name, Vector3 position, Quaternion rotation, Vector3 scale)
         {
 #pragma warning disable CS0618 // Type or member is obsolete
-            if (Directory.Exists(Path.Combine(ProjectMER.ProjectMER.SchematicsDir, name.ApplySchematicPrefix())))
+            if (Directory.Exists(Path.Combine(MER.MER.SchematicsDir, name.ApplySchematicPrefix())))
             {
                 return ObjectSpawner.SpawnSchematic(name.ApplySchematicPrefix(), position, rotation, scale);
             }
@@ -41,7 +41,7 @@ namespace SwiftArcadeMode.Utils.Extensions
 
         public static SchematicObjectDataList? GetSchematicDataByNameAndDirectory(string dir, string schematicName)
         {
-            string directory = Path.Combine(ProjectMER.ProjectMER.SchematicsDir, dir, schematicName);
+            string directory = Path.Combine(MER.MER.SchematicsDir, dir, schematicName);
             string file = Path.Combine(directory, schematicName + ".json");
 
             if (!Directory.Exists(directory))

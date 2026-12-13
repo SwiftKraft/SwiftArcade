@@ -1,5 +1,6 @@
 ﻿namespace SwiftArcadeMode.Features.Humans.Perks.Content
 {
+    using InventorySystem.Items;
     using LabApi.Features.Wrappers;
 
     [Perk("Exhib", Rarity.Secret)]

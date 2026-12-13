@@ -115,7 +115,7 @@
             {
                 if (player)
                 {
-                    player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), InitialVelocity, 40f * (player.IsSCP() ? 3f : 1f), 100, ExplosionType.Disruptor));
+                    player.playerStats.DealDamage(new ExplosionDamageHandler(new Footprint(Owner.ReferenceHub), new Footprint(player), InitialVelocity, 40f * (player.IsSCP() ? 3f : 1f), 100, ExplosionType.Disruptor));
                     player.playerEffectsController.EnableEffect<Burned>(3f, true);
 
                     if (player.roleManager.CurrentRole is IFpcRole role)
@@ -128,7 +128,7 @@
 
                 if (Rigidbody)
                 {
-                    LightSourceToy toy = LightSourceToy.Create(Rigidbody.position, null, false);
+                    LightSourceToy toy = LightSourceToy.Create(Rigidbody.position, null, false)!;
                     toy.Color = Color.red;
                     toy.Intensity = 10f;
                     LightExplosion.Create(toy, 40f);

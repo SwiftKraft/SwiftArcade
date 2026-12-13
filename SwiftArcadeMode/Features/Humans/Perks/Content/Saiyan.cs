@@ -1,5 +1,6 @@
 ﻿namespace SwiftArcadeMode.Features.Humans.Perks.Content
 {
+    using InventorySystem.Items;
     using InventorySystem.Items.ThrowableProjectiles;
     using LabApi.Events.Handlers;
     using LabApi.Features.Wrappers;
@@ -27,7 +28,7 @@
             base.Init();
             PlayerEvents.SendingVoiceMessage += OnSendVoiceMessage;
             PlayerEvents.Death += OnDeath;
-            toy = LightSourceToy.Create(Player.Position, networkSpawn: false);
+            toy = LightSourceToy.Create(Player.Position, networkSpawn: false)!;
             toy.Color = Color.yellow;
             toy.Intensity = 0f;
             toy.MovementSmoothing = 1;

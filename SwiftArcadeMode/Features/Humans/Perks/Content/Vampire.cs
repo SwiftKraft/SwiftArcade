@@ -1,5 +1,6 @@
 ﻿namespace SwiftArcadeMode.Features.Humans.Perks.Content
 {
+    using InventorySystem.Items;
     using LabApi.Events.Handlers;
 
     [Perk("Vampire", Rarity.Epic, PerkRestriction.Human, conflictPerks: [typeof(Reaper), typeof(Regeneration), typeof(SuperRegeneration)])]

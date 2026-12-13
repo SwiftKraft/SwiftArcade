@@ -12,6 +12,8 @@
 
         public virtual string ReadyMessage => "Ready!";
 
+        public virtual float Cooldown => 10f;
+
         protected Timer CooldownTimer { get; } = new();
 
         public override string GetDescription(Player player) => string.Format(Description, GetCooldown(player));
@@ -28,7 +30,7 @@
             CooldownTimer.OnTimerEnd -= OnCooldownEnd;
         }
 
-        public virtual float GetCooldown(Player player) => 10f;
+        public virtual float GetCooldown(Player player) => Cooldown;
 
         public virtual void Trigger()
         {
